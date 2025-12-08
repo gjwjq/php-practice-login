@@ -20,11 +20,12 @@ $salt = uniqid();
 $enc_pw = hash("sha256", $pw . $salt);
 
 $sql = "INSERT INTO users (id, pw, name, email, salt, regist_day)
-VALUES ('$id','$pw','$name','$email','$salt',NOW())";
+VALUES ('$id','$enc_pw','$name','$email','$salt',NOW())";
 
 DB::exec($sql);
 
 echo "<script>
 alert('sign up completed. please sign in.')
 location.href = 'index.php'
+
 </script>";
